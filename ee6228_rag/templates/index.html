@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EE6228 个人知识库</title>
+    <style>
+      :root {
+        --bg: #f5efe2;
+        --card: #fffaf0;
+        --ink: #182126;
+        --muted: #5e6a70;
+        --line: #dccfb8;
+        --accent: #0c7c59;
+        --accent-strong: #07543c;
+        --warm: #d9895b;
+        --shadow: 0 16px 40px rgba(24, 33, 38, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(217, 137, 91, 0.18), transparent 32%),
+          linear-gradient(180deg, #f6f1e6 0%, #efe5d0 100%);
+      }
+
+      .shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 28px 18px 60px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+
+      .panel {
+        background: rgba(255, 250, 240, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero-copy {
+        padding: 28px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 0.9rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4vw, 3.6rem);
+        line-height: 1.02;
+      }
+
+      .hero-copy p {
+        margin: 16px 0 0;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 1.02rem;
+      }
+
+      .summary {
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .summary::before {
+        content: "";
+        position: absolute;
+        inset: auto -28px -28px auto;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: rgba(12, 124, 89, 0.12);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .metric {
+        padding: 12px 14px;
+        border: 1px solid rgba(220, 207, 184, 0.85);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.45rem;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 18px;
+      }
+
+      .controls {
+        padding: 18px;
+      }
+
+      .controls h2,
+      .results h2 {
+        margin: 0 0 16px;
+        font-size: 1.15rem;
+      }
+
+      label {
+        display: block;
+        margin: 14px 0 6px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        font: inherit;
+      }
+
+      input,
+      select,
+      textarea {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 13px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink);
+      }
+
+      textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 160ms ease, background 160ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      .primary {
+        background: var(--accent);
+        color: white;
+      }
+
+      .secondary {
+        background: #ece2cf;
+        color: var(--ink);
+      }
+
+      .button-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .results {
+        padding: 22px;
+      }
+
+      .status {
+        min-height: 24px;
+        margin-bottom: 10px;
+        color: var(--accent-strong);
+        font-weight: 700;
+      }
+
+      .card-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .result-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .result-card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .answer {
+        white-space: pre-wrap;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+
+      .sources {
+        display: grid;
+        gap: 10px;
+      }
+
+      .source-chip {
+        border-left: 4px solid var(--warm);
+        background: rgba(255, 255, 255, 0.82);
+        padding: 12px 12px 12px 14px;
+        border-radius: 12px;
+      }
+
+      .source-table {
+        margin-top: 18px;
+        max-height: 280px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(220, 207, 184, 0.75);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        background: #f4ebda;
+      }
+
+      @media (max-width: 920px) {
+        .hero,
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="panel hero-copy">
+          <p class="eyebrow">EE6228 Personal RAG</p>
+          <h1>课程资料统一检索与问答</h1>
+          <p>
+            面向当前课程目录的本地知识库。支持重建索引、跨资料搜索、中文提问、英文术语保留与引用来源展示。
+          </p>
+        </div>
+        <div class="panel summary">
+          <h2>当前索引</h2>
+          <div class="metrics">
+            <div class="metric">
+              <span>来源文件</span>
+              <strong id="metric-sources">{{ summary.get("source_count", 0) }}</strong>
+            </div>
+            <div class="metric">
+              <span>文本块</span>
+              <strong id="metric-chunks">{{ summary.get("chunk_count", 0) }}</strong>
+            </div>
+            <div class="metric">
+              <span>目录</span>
+              <strong>{{ summary.get("folders", [])|length }}</strong>
+            </div>
+            <div class="metric">
+              <span>数据位置</span>
+              <strong style="font-size:1rem">{{ settings.rag_data_dir.name }}</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <h2>控制面板</h2>
+          <label for="folder">Folder 过滤</label>
+          <select id="folder">
+            <option value="">全部</option>
+            {% for folder in summary.get("folders", []) %}
+            <option value="{{ folder }}">{{ folder }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="doc_type">Doc Type 过滤</label>
+          <select id="doc_type">
+            <option value="">全部</option>
+            {% for doc_type in summary.get("doc_types", []) %}
+            <option value="{{ doc_type }}">{{ doc_type }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="top_k">Top K</label>
+          <input id="top_k" type="number" min="1" max="20" value="{{ settings.default_top_k }}">
+
+          <label for="query">搜索</label>
+          <textarea id="query" placeholder="例如：Lecture 5 讲了什么"></textarea>
+
+          <label for="question">问答</label>
+          <textarea id="question" placeholder="例如：项目报告的优化目标是什么"></textarea>
+
+          <div class="button-row">
+            <button class="secondary" id="reindex">重建索引</button>
+            <button class="secondary" id="searchBtn">搜索</button>
+          </div>
+          <div class="button-row">
+            <button class="primary" id="askBtn" style="grid-column: span 2">提问</button>
+          </div>
+        </aside>
+
+        <section class="panel results">
+          <div class="status" id="status">准备就绪。</div>
+          <div id="answerBox"></div>
+          <div class="card-list" id="resultsList"></div>
+
+          <div class="source-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Chunks</th>
+                  <th>Pages</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTable">
+                {% for source in sources %}
+                <tr>
+                  <td>{{ source.source_path }}</td>
+                  <td>{{ source.ingest_status }}</td>
+                  <td>{{ source.chunk_count }}</td>
+                  <td>{{ source.indexed_pages }}/{{ source.page_count or 1 }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const resultsList = document.getElementById("resultsList");
+      const answerBox = document.getElementById("answerBox");
+      const sourcesTable = document.getElementById("sourcesTable");
+
+      function payloadFor(idKey) {
+        return {
+          [idKey]: document.getElementById(idKey).value.trim(),
+          top_k: document.getElementById("top_k").value,
+          folder: document.getElementById("folder").value,
+          doc_type: document.getElementById("doc_type").value
+        };
+      }
+
+      function renderSearch(results) {
+        answerBox.innerHTML = "";
+        resultsList.innerHTML = results.map((item, index) => `
+          <article class="result-card">
+            <h3>${index + 1}. ${item.title}</h3>
+            <div class="meta">${item.source_path} · ${item.folder}/${item.doc_type} · ${item.page ? "page " + item.page : "document"} · score ${item.score.toFixed(3)}</div>
+            <p>${item.snippet}</p>
+          </article>
+        `).join("");
+      }
+
+      function renderAnswer(data) {
+        const sources = data.sources.map((item, index) => `
+          <div class="source-chip">
+            <strong>S${index + 1} · ${item.source_path}</strong><br>
+            <span class="meta">${item.folder}/${item.doc_type} · ${item.page ? "page " + item.page : "document"} · score ${item.score.toFixed(3)}</span>
+            <div>${item.snippet}</div>
+          </div>
+        `).join("");
+
+        answerBox.innerHTML = `
+          <article class="result-card">
+            <h3>回答结果</h3>
+            <div class="answer">${escapeHtml(data.answer)}</div>
+            <div class="sources">${sources || "<div class='meta'>暂无引用来源。</div>"}</div>
+          </article>
+        `;
+        resultsList.innerHTML = "";
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML.replace(/\n/g, "<br>");
+      }
+
+      async function refreshSources() {
+        const response = await fetch("/api/sources");
+        const data = await response.json();
+        document.getElementById("metric-sources").textContent = data.summary.source_count || 0;
+        document.getElementById("metric-chunks").textContent = data.summary.chunk_count || 0;
+        sourcesTable.innerHTML = (data.sources || []).map((source) => `
+          <tr>
+            <td>${source.source_path}</td>
+            <td>${source.ingest_status}</td>
+            <td>${source.chunk_count}</td>
+            <td>${source.indexed_pages}/${source.page_count || 1}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("reindex").addEventListener("click", async () => {
+        statusEl.textContent = "正在重建索引，这可能需要一点时间...";
+        resultsList.innerHTML = "";
+        answerBox.innerHTML = "";
+        const response = await fetch("/api/reindex", { method: "POST" });
+        const data = await response.json();
+        statusEl.textContent = data.ok ? `索引完成，共 ${data.summary.chunk_count} 个 chunk。` : `重建失败：${data.error}`;
+        await refreshSources();
+      });
+
+      document.getElementById("searchBtn").addEventListener("click", async () => {
+        statusEl.textContent = "正在搜索...";
+        answerBox.innerHTML = "";
+        const response = await fetch("/api/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payloadFor("query"))
+        });
+        const data = await response.json();
+        renderSearch(data.results || []);
+        statusEl.textContent = `搜索完成，返回 ${(data.results || []).length} 条结果。`;
+      });
+
+      document.getElementById("askBtn").addEventListener("click", async () => {
+        statusEl.textContent = "正在生成回答...";
+        resultsList.innerHTML = "";
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payloadFor("question"))
+        });
+        const data = await response.json();
+        renderAnswer(data);
+        statusEl.textContent = data.insufficient_evidence ? "证据不足，已返回保守结果。" : "回答完成。";
+      });
+    </script>
+  </body>
+</html>

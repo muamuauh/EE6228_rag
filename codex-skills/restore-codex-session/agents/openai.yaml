@@ -1,0 +1,4 @@
+interface:
+  display_name: "Restore Codex Session"
+  short_description: "Restore archived Codex chats safely"
+  default_prompt: "Use $restore-codex-session to restore an archived VS Code Codex conversation back into the original session list."

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-04-22T18:25:34.288390+00:00",
+  "course_root": "D:\\school\\6228",
+  "rag_data_dir": "D:\\school\\6228\\.rag_data",
+  "chunk_count": 1289,
+  "source_count": 38,
+  "status_counts": {
+    "ok": 31,
+    "ocr": 4,
+    "error": 1,
+    "skipped": 2
+  },
+  "folders": [
+    "exam",
+    "exercise",
+    "project",
+    "quiz",
+    "slides"
+  ],
+  "doc_types": [
+    "csv",
+    "image",
+    "markdown",
+    "pdf",
+    "py",
+    "svg",
+    "text",
+    "zip"
+  ]
+}

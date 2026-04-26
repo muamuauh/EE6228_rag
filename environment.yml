@@ -1,0 +1,17 @@
+name: ee6228_rag
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scikit-learn
+  - pypdf
+  - cryptography
+  - flask
+  - jinja2
+  - requests
+  - pip:
+      - openai>=1.30.0
+      - python-dotenv>=1.0.1
+      - pymupdf>=1.24.0
